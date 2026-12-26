@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For HANAHINOOO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           BASE RESET & TYPOGRAPHY
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: #050404;
+        }
+
+        body {
+            background-color: #050404;
+            color: #f8f2f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .serif {
+            font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+        }
+
+        /* =====================================================================
+           SECTION 1: HERO (Pure Black + Warm Diagonal Light Ray)
+           ===================================================================== */
+        #hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 560px;
+            background: radial-gradient(
+                circle at 50% 48%,
+                rgba(86, 38, 32, 0.22) 0%,
+                rgba(26, 12, 12, 0.14) 38%,
+                #050404 76%
+            );
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Subtle warm diagonal light ray from top-left */
+        #hero::before {
+            content: "";
+            position: absolute;
+            top: -18%;
+            left: -22%;
+            width: 92%;
+            height: 136%;
+            background: linear-gradient(
+                132deg,
+                rgba(255, 214, 178, 0.11) 0%,
+                rgba(218, 142, 118, 0.05) 30%,
+                rgba(0, 0, 0, 0) 62%
+            );
+            transform: rotate(-8deg);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #bouquet-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: grab;
+            touch-action: pan-y;
+            z-index: 2;
+        }
+
+        #bouquet-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Clean centered serif heading (no subtitle or hint text) */
+        .hero-header {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            padding-top: clamp(1.35rem, 4.2vh, 2.4rem);
+            padding-left: 1rem;
+            padding-right: 1rem;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: clamp(1.05rem, 3vw, 1.5rem);
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255, 245, 238, 0.95);
+            text-shadow: 0 0 26px rgba(218, 128, 118, 0.34);
+        }
+
+        /* Right-side subtle circular control buttons: Replay, Zoom In, Zoom Out */
+        .controls {
+            position: absolute;
+            right: clamp(0.85rem, 3vw, 1.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 6;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .ctrl-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            border: 1px solid rgba(214, 174, 134, 0.32);
+            background: rgba(16, 10, 10, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: rgba(250, 228, 206, 0.92);
+            font-size: 1.15rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(214, 174, 134, 0.2);
+            border-color: rgba(214, 174, 134, 0.65);
+            transform: scale(1.07);
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Subtle bottom scroll indicator */
+        .scroll-cue {
+            position: relative;
+            z-index: 5;
+            padding-bottom: clamp(1.2rem, 3.8vh, 2.1rem);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            color: rgba(246, 226, 220, 0.74);
+            text-decoration: none;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: color 0.25s ease;
+        }
+
+        .scroll-cue:hover {
+            color: #f6cfa8;
+        }
+
+        .chevron {
+            width: 11px;
+            height: 11px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg);
+            animation: bounceChevron 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceChevron {
+            0%, 100% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(6px) rotate(45deg);
+                opacity: 1;
+            }
+        }
+
+        /* =====================================================================
+           SECTION 2: MESSAGE SECTION (Night-Sky Glassmorphic Card)
+           ===================================================================== */
+        #message-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(
+                to bottom,
+                #050404 0%,
+                #0a0810 24%,
+                #100d1d 62%,
+                #181022 100%
+            );
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1.25rem 4rem;
+            overflow: hidden;
+        }
+
+        #stars-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .message-card {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 640px;
+            background: rgba(20, 14, 24, 0.64);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(214, 174, 134, 0.25);
+            border-radius: 28px;
+            padding: clamp(2rem, 6vw, 3.25rem);
+            box-shadow:
+                0 28px 70px rgba(0, 0, 0, 0.72),
+                inset 0 1px 0 rgba(255, 240, 224, 0.12);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .message-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .eyebrow {
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(235, 200, 162, 0.9);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .eyebrow::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(214, 174, 134, 0.42), transparent);
+        }
+
+        .message-body {
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            font-size: clamp(1.2rem, 2.8vw, 1.35rem);
+            font-weight: 500;
+            line-height: 1.85;
+            color: #f7efe8;
+            white-space: pre-line;
+            text-align: left;
+            min-height: 3.5rem;
+        }
+
+        .message-signature {
+            margin-top: 2.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.3rem, 3.2vw, 1.55rem);
+            color: #ebc8a2;
+            letter-spacing: 0.03em;
+        }
+
+        .back-to-top {
+            position: relative;
+            z-index: 3;
+            margin-top: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1.55rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(214, 174, 134, 0.28);
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(245, 230, 214, 0.88);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .back-to-top:hover {
+            background: rgba(214, 174, 134, 0.16);
+            border-color: rgba(214, 174, 134, 0.55);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         SECTION 1: HERO — 3D DIAMOND-ART RED TULIP BOUQUET
+         ===================================================================== -->
+    <section id="hero" aria-label="3D Red Tulip Bouquet">
+        <header class="hero-header">
+            <h1 id="hero-heading" class="hero-title serif">To My second part HANAHINOOO</h1>
+        </header>
+
+        <canvas id="bouquet-canvas"></canvas>
+
+        <div class="controls" aria-label="Bouquet controls">
+            <button type="button" id="replay-btn" class="ctrl-btn" aria-label="Replay assembly animation" title="Replay">&#8635;</button>
+            <button type="button" id="zoom-in-btn" class="ctrl-btn" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" id="zoom-out-btn" class="ctrl-btn" aria-label="Zoom out" title="Zoom out">&minus;</button>
+        </div>
+
+        <a href="#message-section" class="scroll-cue" aria-label="Scroll down">
+            <span>Scroll down</span>
+            <span class="chevron" aria-hidden="true"></span>
+        </a>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: MESSAGE — NIGHT-SKY GLASSMORPHIC CARD
+         ===================================================================== -->
+    <section id="message-section" aria-label="Personal Message">
+        <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+        <article id="message-card" class="message-card">
+            <div id="msg-eyebrow" class="eyebrow">For HANAHINOOO</div>
+            <p id="msg-body" class="message-body">Test.</p>
+            <div id="msg-signature" class="message-signature serif">love you more than you could ever love yourself.</div>
+        </article>
+
+        <a href="#hero" class="back-to-top" aria-label="Back to the flowers">
+            <span>&uarr;</span>
+            <span>Back to the flowers</span>
+        </a>
+    </section>
+
+    <script>
+        /* =====================================================================
+           1. EASY CONFIGURATION (Edit names & message here)
+           ===================================================================== */
+        const LETTER_CONFIG = {
+            to: "HANAHINOOO",
+            from: "OMARICOOO",
+            message: "Bosy abl ay haga ana bgd asef aala ay haga hasalet we bgd asef aala hewar al block da aaref anaha hagaa mostafezaa bas bgd ana aamlt keda lma haset anek bgd mesh aawza tetkalemy wana aaref any bardu ghalat we anek aked mkansh asdek haga\n\nAamatan ana mesh gay atkalem fel adem bas bgd aawez a2olek anek konty ahsan haga fe hyaty men awel yom aarftek feh lhad anharda we bgd 3omry ma kont motkhayel hyaty men gherek we lma hasal aawez a2olek an dmaghy lesa wa2fa men saatha we walahy ma kont ased aday2ek be haga wala ay kelma oltahaa kont asedha we bgd anty aktar wahda ana get aaleha we kanet bt2dar we 3omrek ma adaye2ty men haga ana aamltaha aw lma kont bagy aaleky shwya we aaref an yemken fel fatra al akhera ana get aaleky bzyada bas walahy ana aslan akher kam shahr anty nafsek law khaty balek ana mesh omar aly anty taarafeh we bgd ha2ek aalya fe kol maraa get feha aaleky aw daye2tek fe haga hata law kanet kelma bas walahy bahebek we ymken hoby leky aly saat bykhaleny agy aaleky b3asham shwya we an bgd kol mshakelna al akheraa ahna al atnen kona fahmenha ghalat we kol da aalshan kelma telaat meny we kelmaa telaat menek wala ana wala anty kona n2sodha bas bgd ana aawzek maaya al sana al gayaa we 3omry ma kont motkhayel an al sanaa hataady wehna mesh maa baad aslan harfyan khadna men al sana aly saat bykhaleny nos al fady kan lesa ramadan we eiden we ras al sana we nos al sanaa aly feh kol haga harfyan bas bgd wenty aarfa keda any bgd 3omry ma kont hhawel ma had keda bas bgd anty haga tanya aalshan 3omry ma kont maayebrek fatra we dayman konty awel had byegy aala baly lma baamel haga aw hagaa bthsaly we bgd ya hana anty aktar wahda ana bahebaha fe hyaty we hatefdaly aktar wahda bahebaha fe hyaty we law rege3 beya al wa2t mkontesh hakhtar gherek wala aawez fel donya gherek"
+        };
+
+        document.getElementById("hero-heading").textContent = "To My second part " + LETTER_CONFIG.to;
+        document.getElementById("msg-eyebrow").textContent = "For " + LETTER_CONFIG.to;
+        document.getElementById("msg-body").textContent = LETTER_CONFIG.message;
+        document.getElementById("msg-signature").textContent = "love you more than you could ever love yourself.";
+
+        /* =====================================================================
+           2. MATH, COLOR & SEEDED RNG UTILITIES
+           ===================================================================== */
+        function clamp(v, min, max) {
+            return v < min ? min : (v > max ? max : v);
+        }
+
+        function mix(a, b, t) {
+            return a + (b - a) * t;
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function mixRGB(c1, c2, t) {
+            const k = clamp(t, 0, 1);
+            return [
+                Math.round(mix(c1[0], c2[0], k)),
+                Math.round(mix(c1[1], c2[1], k)),
+                Math.round(mix(c1[2], c2[2], k))
+            ];
+        }
+
+        function normalize(x, y, z) {
+            const len = Math.hypot(x, y, z) || 1;
+            return [x / len, y / len, z / len];
+        }
+
+        function rotateVec(x, y, z, rx, ry, rz) {
+            const cx = Math.cos(rx), sx = Math.sin(rx);
+            const y1 = y * cx - z * sx;
+            const z1 = y * sx + z * cx;
+            const cy = Math.cos(ry), sy = Math.sin(ry);
+            const x2 = x * cy + z1 * sy;
+            const z2 = -x * sy + z1 * cy;
+            const cz = Math.cos(rz), sz = Math.sin(rz);
+            const x3 = x2 * cz - y1 * sz;
+            const y3 = x2 * sz + y1 * cz;
+            return [x3, y3, z2];
+        }
+
+        // Normalized directional light vector (top-left-front)
+        const LIGHT = normalize(-0.42, 0.62, 0.66);
+
+        let rngSeed = 48271;
+        function rand() {
+            rngSeed = (rngSeed * 16807) % 2147483647;
+            return (rngSeed - 1) / 2147483646;
+        }
+
+        /* =====================================================================
+           3. BUILD 3D DIAMOND-ART RED TULIP BOUQUET
+           ===================================================================== */
+        const points = [];
+        const ASSEMBLY_DURATION = 4.5; // seconds total
+
+        function addPoint(x, y, z, nx, ny, nz, rgb, size, customDelay) {
+            const n = normalize(nx, ny, nz);
+
+            // Staggered bottom-to-top delay + gentle random scatter
+            const normY = clamp((y + 2.15) / 4.2, 0, 1);
+            const delay = customDelay !== undefined
+                ? customDelay
+                : clamp(normY * 2.85 + rand() * 0.72, 0, 3.6);
+
+            // Scattered 3D start position drifting outward around the bouquet
+            const ang = Math.atan2(z, x) + (rand() - 0.5) * 1.4;
+            const spread = 1.4 + rand() * 2.1;
+            const startX = x + Math.cos(ang) * spread;
+            const startY = y + (rand() - 0.45) * 1.8;
+            const startZ = z + Math.sin(ang) * spread;
+
+            points.push({
+                x: x, y: y, z: z,
+                startX: startX, startY: startY, startZ: startZ,
+                nx: n[0], ny: n[1], nz: n[2],
+                r: rgb[0], g: rgb[1], b: rgb[2],
+                size: size || 3.1,
+                delay: delay,
+                dur: 0.78 + rand() * 0.25,
+                phase: rand() * Math.PI * 2,
+                px: 0, py: 0, pz: 0, ps: 0, shade: 1, alpha: 0, snapGlow: 0
+            });
+        }
+
+        // Color Palette
+        const COL_KRAFT_DARK  = [118, 92, 68];    // Kraft paper shadow
+        const COL_KRAFT_MID   = [178, 146, 114];  // Warm beige kraft midtone
+        const COL_KRAFT_LIGHT = [230, 200, 164];  // Sunlit kraft highlight
+
+        const COL_RIBBON_DEEP = [108, 18, 28];    // Deep burgundy ribbon shadow
+        const COL_RIBBON_BASE = [178, 30, 46];    // Rich crimson satin
+        const COL_RIBBON_HI   = [236, 98, 108];   // Satin highlight
+
+        const COL_TULIP_CORE  = [58, 6, 16];      // Dark burgundy cup interior
+        const COL_TULIP_DEEP  = [142, 14, 30];    // Deep red shadow
+        const COL_TULIP_MID   = [208, 34, 52];    // Vibrant scarlet/crimson
+        const COL_TULIP_HI    = [248, 122, 130];  // Soft ruby-rose highlight
+
+        const COL_STEM_DARK   = [24, 62, 24];     // Dark emerald stem shadow
+        const COL_STEM_LIGHT  = [76, 132, 54];    // Fresh emerald highlight
+        const COL_BUD_PALE    = [218, 230, 172];  // Pale-green / ivory accent bud
+
+        /* 3A. Pleated Warm Beige / Kraft-Tan Wrapping Paper */
+        function buildKraftWrap() {
+            const rings = 48;
+            const segs = 88;
+
+            for (let i = 0; i <= rings; i++) {
+                const v = i / rings; // 0 = bottom flared skirt, 1 = top wide collar
+                const y = mix(-1.95, 1.38, v);
+                const waistV = 0.28;
+
+                let baseR;
+                if (v < waistV) {
+                    const t = (waistV - v) / waistV;
+                    baseR = mix(0.42, 0.74, Math.pow(t, 0.85));
+                } else {
+                    const t = (v - waistV) / (1 - waistV);
+                    baseR = mix(0.42, 1.58, Math.pow(t, 0.92));
+                }
+
+                for (let j = 0; j < segs; j++) {
+                    const a = (j / segs) * Math.PI * 2;
+
+                    // Open front V-neck so dense green stems are clearly visible
+                    const isFront = Math.sin(a) > 0.32;
+                    if (v > 0.36 && v < 0.90 && isFront) {
+                        const openness = (Math.sin(a) - 0.32) / 0.68;
+                        const topCut = 0.42 + (1 - openness) * 0.50;
+                        if (v > topCut) continue;
+                    }
+
+                    const pleat = Math.sin(a * 10 + v * 1.1) * 0.052 * (0.3 + Math.abs(v - waistV));
+                    const cornerLift = (v > 0.82 ? (v - 0.82) * 0.65 : 0) * Math.pow(Math.abs(Math.cos(a)), 2);
+                    const backCollar = Math.sin(a) < 0 ? Math.abs(Math.sin(a)) * 0.28 * Math.pow(v, 1.4) : 0;
+
+                    const r = baseR + pleat + cornerLift * 0.25;
+                    const x = r * Math.cos(a);
+                    const z = r * Math.sin(a);
+                    const py = y + backCollar;
+
+                    const foldT = 0.5 + 0.5 * Math.sin(a * 10 + v * 1.1);
+                    let col = mixRGB(COL_KRAFT_DARK, COL_KRAFT_MID, clamp(0.25 + foldT * 0.65, 0, 1));
+                    col = mixRGB(col, COL_KRAFT_LIGHT, clamp(v * 0.34 + foldT * 0.36 - 0.14, 0, 1));
+
+                    if (v > 0.94 || v < 0.04) {
+                        col = mixRGB(col, COL_KRAFT_LIGHT, 0.36);
+                    }
+
+                    if (rand() < 0.86) {
+                        // Base wraps in first; upper collar wings assemble slightly later
+                        const d = v < 0.42
+                            ? v * 1.2 + rand() * 0.35
+                            : 2.3 + (v - 0.42) * 1.4 + rand() * 0.4;
+                        addPoint(x, py, z, Math.cos(a), -0.15, Math.sin(a), col, 3.05, d);
+                    }
+                }
+            }
+        }
+
+        /* 3B. Deep Red Satin Ribbon Bow & Flowing Tails */
+        function buildRedBow() {
+            const waistY = -1.04;
+            const waistR = 0.45;
+
+            // Waist band
+            for (let i = 0; i < 6; i++) {
+                const v = (i / 5) - 0.5;
+                const y = waistY + v * 0.15;
+                for (let j = 0; j < 62; j++) {
+                    const a = (j / 62) * Math.PI * 2;
+                    const col = mixRGB(COL_RIBBON_DEEP, COL_RIBBON_HI, 0.45 + 0.4 * Math.cos(v * 5));
+                    addPoint(
+                        waistR * Math.cos(a), y, waistR * Math.sin(a),
+                        Math.cos(a), 0.05, Math.sin(a),
+                        col, 3.2,
+                        2.85 + rand() * 0.35
+                    );
+                }
+            }
+
+            // Center knot
+            for (let i = 0; i < 95; i++) {
+                const u = (rand() - 0.5) * 0.24;
+                const v = (rand() - 0.5) * 0.18;
+                const w = 0.07 + Math.sqrt(Math.max(0, 0.015 - u * u * 0.4));
+                const col = mixRGB(COL_RIBBON_BASE, COL_RIBBON_HI, 0.58);
+                addPoint(u, waistY + v, waistR + w, u * 3, v * 3, 1, col, 3.25, 2.95 + rand() * 0.3);
+            }
+
+            // Two rounded bow loops
+            [-1, 1].forEach(function (side) {
+                for (let i = 0; i < 20; i++) {
+                    const t = i / 19;
+                    const ang = t * Math.PI;
+                    const lx = side * (0.09 + Math.sin(ang) * 0.58);
+                    const ly = waistY + Math.sin(ang * 2) * 0.15 + 0.04;
+                    const lz = waistR + 0.10 + Math.sin(ang) * 0.14;
+
+                    for (let j = 0; j < 7; j++) {
+                        const w = (j / 6 - 0.5) * 0.19;
+                        const col = mixRGB(COL_RIBBON_DEEP, COL_RIBBON_HI, 0.35 + 0.52 * Math.sin(ang));
+                        addPoint(lx, ly + w, lz, side * 0.35, w * 2, 1, col, 3.2, 3.05 + t * 0.35);
+                    }
+                }
+            });
+
+            // Two flowing ribbon tails
+            [-1, 1].forEach(function (side) {
+                for (let i = 0; i < 28; i++) {
+                    const t = i / 27;
+                    const cx = side * (0.10 + t * 0.56 + Math.sin(t * 3.8) * 0.05);
+                    const cy = waistY - 0.08 - t * 1.06;
+                    const cz = waistR + 0.14 + t * 0.24;
+                    const width = 0.16 * (1 - t * 0.12);
+
+                    for (let j = 0; j < 6; j++) {
+                        const w = (j / 5 - 0.5) * width;
+                        const col = mixRGB(COL_RIBBON_DEEP, COL_RIBBON_HI, 0.32 + (1 - t) * 0.45);
+                        addPoint(cx + w, cy, cz, side * 0.2, 0.08, 1, col, 3.15, 3.15 + t * 0.45);
+                    }
+                }
+            });
+        }
+
+        /* 3C. Cupped 6-Petal Red Tulip Bloom */
+        function buildRedTulip(cx, cy, cz, rx, ry, rz, scale, tulipIndex) {
+            const rings = 18;
+            const segs = 26;
+            const tDelay = 1.55 + (tulipIndex / 11) * 1.15;
+
+            for (let i = 0; i <= rings; i++) {
+                const v = i / rings; // 0 = base of cup, 1 = petal tips
+                const profile = Math.sin(v * Math.PI * 0.86) * 0.92 + 0.12 * (1 - v);
+                const r = 0.34 * scale * profile;
+                const ly = (v - 0.42) * 0.78 * scale;
+
+                for (let j = 0; j < segs; j++) {
+                    const a = (j / segs) * Math.PI * 2;
+                    // 6 curved petal lobes around the cup
+                    const lobe = Math.abs(Math.sin(a * 3));
+                    const flare = v > 0.65 ? (v - 0.65) * 0.16 * scale * lobe : 0;
+                    const scallop = v > 0.75 ? (v - 0.75) * 0.18 * scale * lobe : 0;
+                    const petalBump = lobe * 0.032 * scale * (0.4 + 0.6 * v);
+
+                    const lx = (r + petalBump + flare) * Math.cos(a);
+                    const lz = (r + petalBump + flare) * Math.sin(a);
+                    const wPos = rotateVec(lx, ly + scallop, lz, rx, ry, rz);
+                    const wNrm = rotateVec(Math.cos(a) * 0.85, 0.35, Math.sin(a) * 0.85, rx, ry, rz);
+
+                    let col = mixRGB(COL_TULIP_DEEP, COL_TULIP_MID, clamp(v * 1.15 + lobe * 0.22, 0, 1));
+                    col = mixRGB(col, COL_TULIP_HI, clamp((v - 0.52) * 1.45 + lobe * 0.26 - 0.14, 0, 1));
+
+                    addPoint(
+                        cx + wPos[0], cy + wPos[1], cz + wPos[2],
+                        wNrm[0], wNrm[1], wNrm[2],
+                        col, 3.35,
+                        tDelay + v * 0.35 + rand() * 0.18
+                    );
+                }
+            }
+
+            // Dark burgundy inner cup core
+            for (let i = 0; i < 48; i++) {
+                const a = rand() * Math.PI * 2;
+                const r = rand() * 0.22 * scale;
+                const lx = r * Math.cos(a);
+                const lz = r * Math.sin(a);
+                const ly = (0.28 + rand() * 0.08) * scale;
+                const wPos = rotateVec(lx, ly, lz, rx, ry, rz);
+                addPoint(
+                    cx + wPos[0], cy + wPos[1], cz + wPos[2],
+                    0, 1, 0,
+                    COL_TULIP_CORE, 3.1,
+                    tDelay + 0.15 + rand() * 0.2
+                );
+            }
+        }
+
+        /* 3D. Dense Vertical Emerald-Green Stems */
+        function buildStem(tx, ty, tz) {
+            const steps = 22;
+            const bx = tx * 0.18;
+            const by = -0.96;
+            const bz = tz * 0.18;
+
+            for (let i = 0; i <= steps; i++) {
+                const t = i / steps;
+                const x = mix(bx, tx, t);
+                const y = mix(by, ty - 0.18, t);
+                const z = mix(bz, tz, t);
+                const col = mixRGB(COL_STEM_DARK, COL_STEM_LIGHT, clamp(t * 0.75 + (rand() - 0.5) * 0.15, 0, 1));
+                const d = 0.75 + t * 0.95 + rand() * 0.18;
+                addPoint(x, y, z, x, 0.2, z + 0.5, col, 3.15, d);
+                addPoint(x + 0.04, y, z + 0.03, x, 0.2, z + 0.5, col, 3.05, d);
+            }
+        }
+
+        /* 3E. Tiny Pale-Green / Ivory Accent Buds */
+        function buildAccentBud(cx, cy, cz) {
+            for (let i = 0; i < 16; i++) {
+                const a = rand() * Math.PI * 2;
+                const r = rand() * 0.095;
+                addPoint(
+                    cx + Math.cos(a) * r,
+                    cy + (rand() - 0.5) * 0.12,
+                    cz + Math.sin(a) * r,
+                    0, 0.7, 0.7,
+                    COL_BUD_PALE, 3.05,
+                    1.65 + rand() * 0.65
+                );
+            }
+        }
+
+        // Assemble bouquet geometry
+        buildKraftWrap();
+        buildRedBow();
+
+        const tulipLayout = [
+            // Top back row (3 tulips)
+            [-0.56, 1.56, -0.32,  0.14, -0.25,  0.12, 1.00],
+            [ 0.00, 1.66, -0.26,  0.12,  0.00,  0.00, 1.04],
+            [ 0.62, 1.48, -0.28,  0.16,  0.28, -0.14, 0.98],
+            // Mid row (4 tulips)
+            [-0.94, 1.08,  0.12,  0.24, -0.52,  0.22, 0.95],
+            [-0.36, 1.24,  0.24,  0.22, -0.18,  0.10, 1.02],
+            [ 0.36, 1.24,  0.24,  0.22,  0.18, -0.10, 1.00],
+            [ 0.94, 1.04,  0.12,  0.24,  0.52, -0.22, 0.94],
+            // Front row (4 tulips)
+            [-0.68, 0.76,  0.54,  0.34, -0.38,  0.16, 0.96],
+            [-0.18, 0.52,  0.76,  0.38, -0.08,  0.04, 1.02],
+            [ 0.44, 0.54,  0.74,  0.38,  0.18, -0.08, 1.02],
+            [ 0.86, 0.82,  0.50,  0.32,  0.42, -0.18, 0.94]
+        ];
+
+        tulipLayout.forEach(function (t, idx) {
+            buildRedTulip(t[0], t[1], t[2], t[3], t[4], t[5], t[6], idx);
+            buildStem(t[0], t[1], t[2]);
+        });
+
+        const accentCoords = [
+            [-0.28, 1.48, 0.04],
+            [ 0.28, 1.42, 0.08],
+            [-0.62, 1.18, 0.36],
+            [ 0.02, 0.96, 0.58],
+            [ 0.58, 1.12, 0.38],
+            [ 0.14, 0.42, 0.82]
+        ];
+        accentCoords.forEach(function (c) {
+            buildAccentBud(c[0], c[1], c[2]);
+        });
+
+        /* =====================================================================
+           4. DUST MOTES, FLOATING RED PETALS & TAP SPARKLE BURSTS
+           ===================================================================== */
+        const heroDust = [];
+        for (let i = 0; i < 85; i++) {
+            heroDust.push({
+                x: Math.random(),
+                y: Math.random(),
+                r: Math.random() * 1.4 + 0.5,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.01 + Math.random() * 0.016
+            });
+        }
+
+        const floatingPetals = [];
+        for (let i = 0; i < 18; i++) {
+            floatingPetals.push({
+                x: Math.random(),
+                y: Math.random(),
+                vx: (Math.random() - 0.5) * 0.00035,
+                vy: 0.00025 + Math.random() * 0.00042,
+                size: 4 + Math.random() * 4.5,
+                phase: Math.random() * Math.PI * 2,
+                color: Math.random() < 0.5 ? "214, 88, 98" : "186, 48, 62"
+            });
+        }
+
+        const sparkles = [];
+        const SPARKLE_COLORS = [
+            "248, 122, 130", // Ruby-rose
+            "208, 34, 52",   // Crimson
+            "252, 224, 172", // Warm gold
+            "255, 240, 224"  // Ivory spark
+        ];
+
+        function spawnSparkleBurst(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.2 + Math.random() * 3.8;
+                sparkles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.6,
+                    size: 2.2 + Math.random() * 2.8,
+                    life: 1.0,
+                    decay: 0.016 + Math.random() * 0.022,
+                    color: SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)]
+                });
+            }
+        }
+
+        /* =====================================================================
+           5. INTERACTIVE 3D RENDER LOOP
+           ===================================================================== */
+        const canvas = document.getElementById("bouquet-canvas");
+        const ctx = canvas.getContext("2d", { alpha: true });
+
+        let cw = 0;
+        let ch = 0;
+        let dpr = 1;
+
+        let rotY = 0;
+        let rotX = 0.30;
+        let targetRotX = 0.30;
+        let zoom = 1.0;
+        let targetZoom = 1.0;
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let dragVelY = 0;
+        let sparkleBoost = 0;
+        let time = 0;
+        let animElapsed = 0;
+        let lastFrameTime = performance.now();
+
+        function resizeHeroCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cw = rect.width;
+            ch = rect.height;
+            canvas.width = Math.floor(cw * dpr);
+            canvas.height = Math.floor(ch * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function replayAssembly() {
+            animElapsed = 0;
+            lastFrameTime = performance.now();
+            sparkleBoost = 0.7;
+        }
+
+        // Pointer interactions (works for both mouse and touch)
+        canvas.addEventListener("pointerdown", function (e) {
+            isDragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            dragVelY = 0;
+            sparkleBoost = 1.0;
+
+            const rect = canvas.getBoundingClientRect();
+            spawnSparkleBurst(e.clientX - rect.left, e.clientY - rect.top, 24);
+        });
+
+        window.addEventListener("pointermove", function (e) {
+            if (!isDragging) return;
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            rotY += dx * 0.009;
+            dragVelY = dx * 0.009;
+            targetRotX = clamp(targetRotX + dy * 0.005, -0.58, 0.58);
+        });
+
+        window.addEventListener("pointerup", function () {
+            isDragging = false;
+        });
+
+        canvas.addEventListener("wheel", function (e) {
+            if (Math.abs(e.deltaY) > 0) {
+                targetZoom = clamp(targetZoom - e.deltaY * 0.0012, 0.7, 1.6);
+            }
+        }, { passive: true });
+
+        // Control buttons
+        document.getElementById("replay-btn").addEventListener("click", function (e) {
+            e.stopPropagation();
+            replayAssembly();
+        });
+
+        document.getElementById("zoom-in-btn").addEventListener("click", function (e) {
+            e.stopPropagation();
+            targetZoom = clamp(targetZoom + 0.14, 0.7, 1.6);
+        });
+
+        document.getElementById("zoom-out-btn").addEventListener("click", function (e) {
+            e.stopPropagation();
+            targetZoom = clamp(targetZoom - 0.14, 0.7, 1.6);
+        });
+
+        function renderBouquet(now) {
+            const currentNow = now || performance.now();
+            const dt = Math.min((currentNow - lastFrameTime) / 1000, 0.05);
+            lastFrameTime = currentNow;
+            animElapsed += dt;
+            time += 0.025;
+
+            if (sparkleBoost > 0) {
+                sparkleBoost = Math.max(0, sparkleBoost - 0.02);
+            }
+
+            if (!isDragging) {
+                rotY += Math.sin(time * 0.42) * 0.0018 + dragVelY;
+                dragVelY *= 0.94;
+            }
+            rotX += (targetRotX + Math.sin(time * 0.5) * 0.024 - rotX) * 0.1;
+            zoom += (targetZoom - zoom) * 0.12;
+
+            ctx.clearRect(0, 0, cw, ch);
+
+            // 1. Twinkling ambient dust motes
+            for (let i = 0; i < heroDust.length; i++) {
+                const d = heroDust[i];
+                const alpha = 0.14 + 0.2 * Math.sin(time * 2.2 * d.speed * 42 + d.phase);
+                ctx.fillStyle = "rgba(255, 232, 214, " + alpha.toFixed(3) + ")";
+                ctx.fillRect(d.x * cw, d.y * ch, d.r, d.r);
+            }
+
+            // 2. Drifting pixel-art red petals
+            for (let i = 0; i < floatingPetals.length; i++) {
+                const fp = floatingPetals[i];
+                fp.x += fp.vx + Math.sin(time + fp.phase) * 0.00025;
+                fp.y += fp.vy;
+                if (fp.y > 1.05) {
+                    fp.y = -0.05;
+                    fp.x = Math.random();
+                }
+                if (fp.x < -0.05) fp.x = 1.05;
+                if (fp.x > 1.05) fp.x = -0.05;
+
+                const px = fp.x * cw;
+                const py = fp.y * ch;
+                const s = fp.size;
+                ctx.fillStyle = "rgba(" + fp.color + ", 0.68)";
+                ctx.fillRect(px - s * 0.5, py - s * 0.5, s, s * 0.72);
+                ctx.fillRect(px - s * 0.2, py - s * 0.85, s * 0.65, s * 0.5);
+            }
+
+            // 3. Project 3D diamond-art beads
+            const baseScale = Math.min(cw, ch) * 0.185 * zoom;
+            const centerX = cw * 0.5;
+            const centerY = ch * 0.50;
+            const camDist = 7.1;
+
+            const cy = Math.cos(rotY);
+            const sy = Math.sin(rotY);
+            const cx = Math.cos(rotX);
+            const sx = Math.sin(rotX);
+
+            const len = points.length;
+            for (let i = 0; i < len; i++) {
+                const p = points[i];
+                const rawProg = clamp((animElapsed - p.delay) / p.dur, 0, 1);
+
+                if (rawProg <= 0) {
+                    p.alpha = 0;
+                    p.pz = -999;
+                    continue;
+                }
+
+                const prog = easeOutCubic(rawProg);
+                p.alpha = clamp(rawProg * 1.6, 0, 1);
+
+                // Subtle sparkle/glow burst as each bead snaps into place
+                p.snapGlow = (rawProg > 0.65 && rawProg < 1.0)
+                    ? Math.sin(((rawProg - 0.65) / 0.35) * Math.PI) * 0.55
+                    : 0;
+
+                const curX = mix(p.startX, p.x, prog);
+                const curY = mix(p.startY, p.y, prog);
+                const curZ = mix(p.startZ, p.z, prog);
+
+                const x1 = curX * cy + curZ * sy;
+                const z1 = -curX * sy + curZ * cy;
+                const y2 = curY * cx - z1 * sx;
+                const z2 = curY * sx + z1 * cx;
+
+                const depth = camDist - z2;
+                const persp = camDist / depth;
+
+                p.px = centerX + x1 * baseScale * persp;
+                p.py = centerY - y2 * baseScale * persp;
+                p.pz = z2;
+                p.ps = p.size * persp * (0.52 + 0.48 * prog);
+
+                const nx1 = p.nx * cy + p.nz * sy;
+                const nz1 = -p.nx * sy + p.nz * cy;
+                const ny2 = p.ny * cx - nz1 * sx;
+                const nz2 = p.ny * sx + nz1 * cx;
+
+                const ndotl = Math.max(0, nx1 * LIGHT[0] + ny2 * LIGHT[1] + nz2 * LIGHT[2]);
+                const rim = Math.pow(1 - Math.abs(nz2), 2.4) * 0.2;
+                const twinkle = 0.06 * Math.sin(time * 2.5 + p.phase) * (1 + sparkleBoost * 1.4);
+
+                p.shade = 0.40 + ndotl * 0.72 + rim + twinkle + p.snapGlow;
+            }
+
+            // Depth-sort back to front
+            points.sort(function (a, b) {
+                return a.pz - b.pz;
+            });
+
+            // 4. Draw crisp faceted square beads
+            for (let i = 0; i < len; i++) {
+                const p = points[i];
+                if (p.alpha <= 0.01) continue;
+
+                const s = p.ps;
+                const sh = p.shade;
+                const r = Math.min(255, Math.max(0, (p.r * sh) | 0));
+                const g = Math.min(255, Math.max(0, (p.g * sh) | 0));
+                const b = Math.min(255, Math.max(0, (p.b * sh) | 0));
+
+                if (p.alpha < 0.99) {
+                    ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + p.alpha.toFixed(3) + ")";
+                } else {
+                    ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+                }
+                ctx.fillRect(p.px - s * 0.5, p.py - s * 0.5, s, s);
+            }
+
+            // 5. Tap/click sparkle bursts
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const sp = sparkles[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.04;
+                sp.life -= sp.decay;
+
+                if (sp.life <= 0) {
+                    sparkles.splice(i, 1);
+                    continue;
+                }
+
+                const s = sp.size * sp.life;
+                ctx.fillStyle = "rgba(" + sp.color + ", " + sp.life.toFixed(3) + ")";
+                ctx.fillRect(sp.x - s * 0.5, sp.y - s * 0.5, s, s);
+            }
+
+            requestAnimationFrame(renderBouquet);
+        }
+
+        /* =====================================================================
+           6. MESSAGE SECTION TWINKLING STARS CANVAS
+           ===================================================================== */
+        const sCanvas = document.getElementById("stars-canvas");
+        const sCtx = sCanvas.getContext("2d");
+        let bgStars = [];
+
+        function resizeStarsCanvas() {
+            const rect = sCanvas.parentElement.getBoundingClientRect();
+            const sDpr = Math.min(window.devicePixelRatio || 1, 2);
+            sCanvas.width = Math.floor(rect.width * sDpr);
+            sCanvas.height = Math.floor(rect.height * sDpr);
+            sCtx.setTransform(sDpr, 0, 0, sDpr, 0, 0);
+
+            bgStars = [];
+            const count = Math.min(Math.floor((rect.width * rect.height) / 9500), 120);
+            for (let i = 0; i < count; i++) {
+                bgStars.push({
+                    x: Math.random() * rect.width,
+                    y: Math.random() * rect.height,
+                    r: Math.random() * 1.5 + 0.4,
+                    alpha: Math.random() * 0.7 + 0.15,
+                    speed: (Math.random() * 0.012 + 0.004) * (Math.random() < 0.5 ? 1 : -1)
+                });
+            }
+        }
+
+        function animateBgStars() {
+            const rect = sCanvas.parentElement.getBoundingClientRect();
+            sCtx.clearRect(0, 0, rect.width, rect.height);
+            for (let i = 0; i < bgStars.length; i++) {
+                const st = bgStars[i];
+                st.alpha += st.speed;
+                if (st.alpha >= 0.9 || st.alpha <= 0.12) st.speed *= -1;
+                sCtx.fillStyle = "rgba(245, 232, 240, " + st.alpha.toFixed(3) + ")";
+                sCtx.beginPath();
+                sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                sCtx.fill();
+            }
+            requestAnimationFrame(animateBgStars);
+        }
+
+        /* =====================================================================
+           7. SCROLL REVEAL (IntersectionObserver)
+           ===================================================================== */
+        const msgCard = document.getElementById("message-card");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    }
+                });
+            }, { threshold: 0.2 });
+            observer.observe(msgCard);
+        } else {
+            msgCard.classList.add("is-visible");
+        }
+
+        /* =====================================================================
+           8. INITIALIZATION
+           ===================================================================== */
+        window.addEventListener("resize", function () {
+            resizeHeroCanvas();
+            resizeStarsCanvas();
+        });
+
+        window.onload = function () {
+            resizeHeroCanvas();
+            resizeStarsCanvas();
+            lastFrameTime = performance.now();
+            requestAnimationFrame(renderBouquet);
+            requestAnimationFrame(animateBgStars);
+        };
+    </script>
+</body>
+</html>
